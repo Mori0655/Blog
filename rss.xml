@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>LogPlay｜ゲーム日記</title>
+    <link>https://mori0655.github.io/Blog/</link>
+    <atom:link href="https://mori0655.github.io/Blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>ゲームのプレイ日記をスクリーンショットと一緒に紹介します。</description>
+    <language>ja</language>
+    <item>
+      <title>『龍が如く０』始めます！</title>
+      <link>https://mori0655.github.io/Blog/posts/yakuza0-01/</link>
+      <guid isPermaLink="true">https://mori0655.github.io/Blog/posts/yakuza0-01/</guid>
+      <pubDate>Tue, 29 Dec 2026 13:13:46 GMT</pubDate>
+      <description>バブルの神室町で僕が一番楽しみにしてるのはディスコ！　桐生さんの借金の取り立てから始まって、まだ一歩も動かしてないのに、もう寄り道したいところが増えてきました。</description>
+      <category>龍が如く０</category>
+      <category>プレイ日記</category>
+    </item>
+  </channel>
+</rss>
