@@ -13,14 +13,17 @@
   <meta property="og:title" content="プライバシーポリシー">
   <meta property="og:description" content="LogPlay の記事配信、ブラウザーへの一時保存、アクセス解析とCookieの取り扱いについて説明します。">
   <meta property="og:url" content="https://mori0655.github.io/Blog/privacy/">
-  <meta property="og:image" content="https://mori0655.github.io/Blog/assets/hero/valley.png">
+  <meta property="og:image" content="https://mori0655.github.io/Blog/assets/generated/836e5d59bebb4f17641bbb5c.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="プライバシーポリシー">
   <meta name="twitter:description" content="LogPlay の記事配信、ブラウザーへの一時保存、アクセス解析とCookieの取り扱いについて説明します。">
-  <meta name="twitter:image" content="https://mori0655.github.io/Blog/assets/hero/valley.png">
+  <meta name="twitter:image" content="https://mori0655.github.io/Blog/assets/generated/836e5d59bebb4f17641bbb5c.jpg">
   <link rel="alternate" type="application/rss+xml" title="LogPlay RSS" href="../rss.xml">
-  <link rel="icon" href="../assets/brand/gamepad.png">
-  <link rel="stylesheet" href="../assets/common.c6f48fee0726.css">
+  <link rel="icon" type="image/avif" sizes="32x32" href="../assets/generated/b4eb141fdab00720f3532a0b.avif">
+  <link rel="stylesheet" href="../assets/common.4450b8b1a030.css">
   <style>
 .prose { border-top: 2px dashed var(--line); margin-top: 28px; font-size: 17px; line-height: 2 }
 .prose > * { margin: 1.4em 0 0 }
@@ -98,17 +101,50 @@
 .analytics-actions button:is(:hover, [aria-pressed="true"]) {
   background: var(--pale);
 }
-body[data-skin="default"] .paper {
-  border-top: 7px solid var(--ink);
+body {
+  --ground: #0d0d0e;
+  --ink: #f2f0eb;
+  --paper: #19191b;
+  --pale: #292727;
+  --muted: #c1bab1;
+  --accent: #dcc18a;
+  --line: #48443f;
+  --focus: #ffde91;
+  --radius: 2px;
+  --gold: linear-gradient(115deg, #b18c55, #f6e6b2 46%, #c3a066 77%, #edd497);
+  background: var(--ground);
 }
+body > header { background: #141415; border-bottom: 1px solid #373432 }
+.brand .wordmark { filter: brightness(0) invert(.95) }
+#analytics { border: 1px solid var(--line); box-shadow: none }
+body { background: radial-gradient(ellipse 70% 540px at 75% 0%, #37171d, transparent), var(--ground) }
+.reading .icon { filter: brightness(0) invert(.85) }
+.reading .panel { border: 1px solid #393631; box-shadow: none }
+.reading .paper { border-top: 3px solid var(--accent) }
+.reading :is(.related-card, .post-link):is(:hover, :focus-visible) { border-color: var(--accent) }
+.post-title { color: #faf8f0; font-weight: 900; letter-spacing: .01em }
+.paper > .post-date { color: var(--accent) }
+.post-tags a { border-radius: 1px }
+.prose { border-top: 1px solid var(--line) }
+.prose h2, .related-posts h2 { border-left-color: #b82537; color: var(--accent) }
+.error-return {
+  background: var(--accent);
+  color: var(--ground);
+  border-color: var(--accent);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+.error-return .icon { filter: brightness(0) }
+.error-return:hover { background: var(--focus) }
+.error-return:active { box-shadow: none }
 </style>
 </head>
-<body data-skin="default">
+<body data-skin="bubble">
 <a class="skip-link" href="#content">本文へスキップ</a>
 <header>
   <a class="brand" href="../" aria-label="LogPlay 記事一覧へ">
-    <img src="../assets/brand/gamepad.png" width="156" height="108" alt="">
-    <img class="wordmark" src="../assets/brand/logplay.png" width="450" height="150" alt="LogPlay">
+    <img class="gamepad" src="../assets/generated/b4eb141fdab00720f3532a0b.avif" width="32" height="32" alt="">
+    <img class="wordmark" src="../assets/generated/5c99dc255ba4910cdb30478b.avif" width="450" height="150" alt="LogPlay">
   </a>
 </header>
 <aside id="analytics" class="wrap panel" aria-label="アクセス解析の設定" hidden>
@@ -125,7 +161,7 @@ body[data-skin="default"] .paper {
 <main>
 <div class="wrap">
   <div class="reading">
-    <a class="back" href="../"><img class="icon" src="../assets/icons/back.png" width="16" height="16" alt="">記事一覧へ</a>
+    <a class="back" href="../"><img class="icon" src="../assets/generated/28243a5589abaafe91233665.avif" width="16" height="16" alt="">記事一覧へ</a>
     <article class="paper panel" id="content" tabindex="-1" aria-labelledby="privacy-title">
       <h1 class="post-title heading" id="privacy-title">プライバシーポリシー</h1>
       <p>LogPlay では、アクセス解析を許可しなくても、すべての記事を読めます。ここでは、閲覧時に外部へ送る情報と、ブラウザーに保存する情報について説明します。</p>
@@ -162,8 +198,8 @@ body[data-skin="default"] .paper {
         <p>記事一覧でタグを切り替えると、移動先のURL、タグの表示位置、キーボード操作の有無、有効期限をブラウザーのタブ内に一時保存します。次の一覧で読み取った後に削除し、保存から30秒を過ぎた情報は位置の復元に使いません。</p>
         <p>記事から元のタグ一覧に戻れるように、ブラウザーから取得できる場合は、直前に開いていた当ブログ内のタグ一覧のURLを使います。</p>
 
-        <h2>ネタバレ注意の表示設定</h2>
-        <p>「このシリーズでは次回から表示しない」を選んで本文を開くと、そのシリーズの表示設定をブラウザーのローカルストレージに保存します。この設定は外部に送信しません。記事の本文末尾で注意の表示を戻すか、ブラウザーで当サイトのデータを消去すると、保存した設定を削除できます。</p>
+        <h2>閲覧前の注意の表示設定</h2>
+        <p>「このシリーズでは次回から表示しない」を選んで本文を開くと、そのシリーズのネタバレや対象年齢などの注意を省略する設定をブラウザーのローカルストレージに保存します。注意の内容が変わると再び表示されます。この設定は外部に送信しません。記事の本文末尾で注意の表示を戻すか、ブラウザーで当サイトのデータを消去すると、保存した設定を削除できます。</p>
 
         <h2>外部リンク</h2>
         <p>リンク先のサイトでの情報の取り扱いについては、各サイトのプライバシーポリシーをご確認ください。</p>
@@ -187,8 +223,8 @@ body[data-skin="default"] .paper {
     </span>
   </div>
   <a class="brand" href="../" aria-label="LogPlay 記事一覧へ">
-    <img src="../assets/brand/gamepad.png" width="156" height="108" alt="">
-    <img class="wordmark" src="../assets/brand/logplay.png" width="450" height="150" alt="LogPlay">
+    <img class="gamepad" src="../assets/generated/b4eb141fdab00720f3532a0b.avif" width="32" height="32" alt="">
+    <img class="wordmark" src="../assets/generated/5c99dc255ba4910cdb30478b.avif" width="450" height="150" alt="LogPlay">
   </a>
 </footer>
 </body>

@@ -13,19 +13,19 @@
   <meta property="og:title" content="『龍が如く０』始めます！">
   <meta property="og:description" content="バブルの神室町で僕が一番楽しみにしてるのはディスコ！　桐生さんの借金の取り立てから始まって、まだ一歩も動かしてないのに、もう寄り道したいところが増えてきました。">
   <meta property="og:url" content="https://mori0655.github.io/Blog/posts/yakuza0-01/">
-  <meta property="og:image" content="https://mori0655.github.io/Blog/assets/generated/84ea7e4754bde9265b3fd96b.jpg">
+  <meta property="og:image" content="https://mori0655.github.io/Blog/assets/generated/0e9a8abfa48a5757e66aae9a.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="『龍が如く０』始めます！">
   <meta name="twitter:description" content="バブルの神室町で僕が一番楽しみにしてるのはディスコ！　桐生さんの借金の取り立てから始まって、まだ一歩も動かしてないのに、もう寄り道したいところが増えてきました。">
-  <meta name="twitter:image" content="https://mori0655.github.io/Blog/assets/generated/84ea7e4754bde9265b3fd96b.jpg">
+  <meta name="twitter:image" content="https://mori0655.github.io/Blog/assets/generated/0e9a8abfa48a5757e66aae9a.jpg">
   <meta property="article:published_time" content="2026-12-29T13:13:46.000Z">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"『龍が如く０』始めます！","description":"バブルの神室町で僕が一番楽しみにしてるのはディスコ！　桐生さんの借金の取り立てから始まって、まだ一歩も動かしてないのに、もう寄り道したいところが増えてきました。","image":"https://mori0655.github.io/Blog/assets/generated/84ea7e4754bde9265b3fd96b.jpg","datePublished":"2026-12-29T13:13:46.000Z","mainEntityOfPage":"https://mori0655.github.io/Blog/posts/yakuza0-01/","inLanguage":"ja","keywords":["龍が如く0","プレイ日記"],"isPartOf":{"@type":"CreativeWorkSeries","name":"龍が如く0"},"position":1}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"『龍が如く０』始めます！","description":"バブルの神室町で僕が一番楽しみにしてるのはディスコ！　桐生さんの借金の取り立てから始まって、まだ一歩も動かしてないのに、もう寄り道したいところが増えてきました。","image":"https://mori0655.github.io/Blog/assets/generated/0e9a8abfa48a5757e66aae9a.jpg","datePublished":"2026-12-29T13:13:46.000Z","mainEntityOfPage":"https://mori0655.github.io/Blog/posts/yakuza0-01/","inLanguage":"ja","keywords":["龍が如く0","プレイ日記"],"isPartOf":{"@type":"CreativeWorkSeries","name":"龍が如く0"},"position":1}</script>
   <link rel="alternate" type="application/rss+xml" title="LogPlay RSS" href="../../rss.xml">
-  <link rel="icon" href="../../assets/brand/gamepad.png">
-  <link rel="stylesheet" href="../../assets/common.c6f48fee0726.css">
+  <link rel="icon" type="image/avif" sizes="32x32" href="../../assets/generated/b4eb141fdab00720f3532a0b.avif">
+  <link rel="stylesheet" href="../../assets/common.4450b8b1a030.css">
   <link rel="stylesheet" href="../../assets/post.18a01dc21345.css">
   <style>
 .related-posts { margin-top: 42px }
@@ -139,6 +139,7 @@
   color: var(--paper);
   border-radius: 50%;
 }
+#spoiler-description p + p { margin-top: 8px }
 .spoiler-notice label:not([hidden]) {
   display: flex;
   align-items: center;
@@ -200,7 +201,6 @@ body {
 }
 body > header { background: #141415; border-bottom: 1px solid #373432 }
 .brand .wordmark { filter: brightness(0) invert(.95) }
-.brand img:first-child { filter: sepia(.87) saturate(1.35) }
 #analytics { border: 1px solid var(--line); box-shadow: none }
 body { background: radial-gradient(ellipse 70% 540px at 75% 0%, #37171d, transparent), var(--ground) }
 .reading .icon { filter: brightness(0) invert(.85) }
@@ -212,6 +212,16 @@ body { background: radial-gradient(ellipse 70% 540px at 75% 0%, #37171d, transpa
 .post-tags a { border-radius: 1px }
 .prose { border-top: 1px solid var(--line) }
 .prose h2, .related-posts h2 { border-left-color: #b82537; color: var(--accent) }
+.error-return {
+  background: var(--accent);
+  color: var(--ground);
+  border-color: var(--accent);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+.error-return .icon { filter: brightness(0) }
+.error-return:hover { background: var(--focus) }
+.error-return:active { box-shadow: none }
 </style>
   <script>
 'use strict';
@@ -237,7 +247,7 @@ document.addEventListener('error', event => {
   image.replaceWith(error);
 }, true);
 </script>
-  <script defer src="../../assets/post-dates.c3920b629123.js"></script>
+  <script defer src="../../assets/post-dates.5a76fb03ce6f.js"></script>
   <script defer src="../../assets/back-to-top.43230729465a.js"></script>
   <script>
 'use strict';
@@ -245,6 +255,7 @@ document.addEventListener('error', event => {
 document.addEventListener('DOMContentLoaded', () => {
   const panel = document.querySelector('.spoiler');
   const key = 'logplay:spoiler:' + panel.dataset.seriesPath;
+  const skip = panel.dataset.noticeId ? 'skip:' + panel.dataset.noticeId : 'skip';
   const notice = panel.querySelector('.spoiler-notice');
   const choice = panel.querySelector('input');
   const content = panel.querySelector('details');
@@ -260,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   try {
-    if (localStorage.getItem(key) === 'skip') reveal(true);
+    if (localStorage.getItem(key) === skip) reveal(true);
     panel.querySelector('label').hidden = false;
   } catch {
     // 保存できない環境では、標準の details だけで本文を開ける。
@@ -272,7 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let remembered = false;
     if (choice.checked) {
       try {
-        localStorage.setItem(key, 'skip');
+        localStorage.setItem(key, skip);
         remembered = true;
       } catch {
         status.textContent = '設定を保存できませんでした。次回も注意を表示します。';
@@ -287,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
     reset.after(status);
     try {
       localStorage.removeItem(key);
-      status.textContent = '次回からこのシリーズのネタバレ注意を表示します。';
+      status.textContent = '次回からこのシリーズの注意を表示します。';
       reset.hidden = true;
       status.tabIndex = -1;
       status.focus({ preventScroll: true });
@@ -321,8 +332,8 @@ document.addEventListener('DOMContentLoaded', () => {
 <a class="skip-link" href="#content">本文へスキップ</a>
 <header>
   <a class="brand" href="../../" aria-label="LogPlay 記事一覧へ">
-    <img src="../../assets/brand/gamepad.png" width="156" height="108" alt="">
-    <img class="wordmark" src="../../assets/brand/logplay.png" width="450" height="150" alt="LogPlay">
+    <img class="gamepad" src="../../assets/generated/b4eb141fdab00720f3532a0b.avif" width="32" height="32" alt="">
+    <img class="wordmark" src="../../assets/generated/5c99dc255ba4910cdb30478b.avif" width="450" height="150" alt="LogPlay">
   </a>
 </header>
 <aside id="analytics" class="wrap panel" aria-label="アクセス解析の設定" hidden>
@@ -339,7 +350,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <main>
 <div class="wrap">
   <div class="reading">
-    <a class="back" href="../../"><img class="icon" src="../../assets/icons/back.png" width="16" height="16" alt="">記事一覧へ</a>
+    <a class="back" href="../../"><img class="icon" src="../../assets/generated/28243a5589abaafe91233665.avif" width="16" height="16" alt="">記事一覧へ</a>
     <article class="paper panel" id="content" tabindex="-1" aria-labelledby="post-title">
 <a class="series-header" href="../../series/%E9%BE%8D%E3%81%8C%E5%A6%82%E3%81%8F0/">
   <span>龍が如く0</span>
@@ -347,15 +358,17 @@ document.addEventListener('DOMContentLoaded', () => {
   <span class="visually-hidden">全話一覧へ</span>
 </a>
       <h1 class="post-title heading" id="post-title">『龍が如く０』始めます！</h1>
-      <time class="post-date" datetime="2026-12-29T22:13:46+09:00"><img class="icon" src="../../assets/icons/calendar.png" width="16" height="16" alt="">2026.12.29</time>
+      <time class="post-date" datetime="2026-12-29T22:13:46+09:00">2026.12.29</time>
 <nav class="post-tags" aria-label="この記事のタグ">
 <a rel="tag" href="../../tags/%E9%BE%8D%E3%81%8C%E5%A6%82%E3%81%8F0/"><span aria-hidden="true">#</span>龍が如く0</a>
 <a rel="tag" href="../../tags/%E3%83%97%E3%83%AC%E3%82%A4%E6%97%A5%E8%A8%98/"><span aria-hidden="true">#</span>プレイ日記</a>
 </nav>
-<div class="spoiler" data-series-path="/Blog/series/%E9%BE%8D%E3%81%8C%E5%A6%82%E3%81%8F0/">
+<div class="spoiler" data-series-path="/Blog/series/%E9%BE%8D%E3%81%8C%E5%A6%82%E3%81%8F0/" data-notice-id="b6a7962a87dde355">
   <div class="spoiler-notice">
-    <h2 id="spoiler-title">ネタバレ注意</h2>
-    <p id="spoiler-description">「龍が如く0」の本文と画像には、ゲームの展開や攻略に関するネタバレが含まれます。</p>
+    <h2 id="spoiler-title">閲覧前のご注意</h2>
+    <div id="spoiler-description"><p>「龍が如く0」の本文と画像には、ゲームの展開や攻略に関するネタバレが含まれます。</p>
+<p>ゲームの対象年齢　<strong>CERO D（17歳以上対象）</strong></p>
+<p>暴力・流血表現や過激な言葉を含む場面があります。閲覧の際はご注意ください。</p></div>
     <label hidden><input type="checkbox" autocomplete="off"><span>このシリーズでは<wbr>次回から表示しない</span></label>
   </div>
   <p class="spoiler-status" role="status"></p>
@@ -369,17 +382,17 @@ document.addEventListener('DOMContentLoaded', () => {
 <h2>今回はHARDで</h2>
 <p>一時期は、どのゲームも難易度を一番低くしてました。<br>
 １本ずつサクッとクリアして、少しでも多くのゲームを遊びたくて。</p>
-<p><img src="../../assets/generated/a9364979f7e0d2cad1981b74.avif" alt="難易度設定でHARDを選択" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/6a88d164db2ae0123651e747.avif" alt="難易度設定でHARDを選択" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>結局、歯ごたえがあるほうが好きなんだよね！</p>
 <p>そうなると最初のケンカが楽しみです。HARDだと、こっちが殴りにいってもバンバンよけられたりするのかな？</p>
 <h2>借金の取り立て</h2>
-<p><img src="../../assets/generated/d89c23a9eb17a6510d1041f5.avif" alt="薄暗い路地でこちらを見下ろす桐生さん" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/0e6d1299a3027b574445e013.avif" alt="薄暗い路地でこちらを見下ろす桐生さん" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>この角度から見る桐生さん、怖すぎるでしょ。</p>
-<p><img src="../../assets/generated/a8846231624a9100ef902cba.avif" alt="地面に倒れ、顔に血をにじませながら見上げる男性" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/7a875df70e4b507ac0571950.avif" alt="地面に倒れ、顔に血をにじませながら見上げる男性" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>この２枚だけで、どっちが主人公かわかるのがいいですね。</p>
 <p>ボコボコにしてるほうなんですけど。</p>
 <p>これが「説明せずに見せる」ってやつでしょうか。</p>
-<p><img src="../../assets/generated/fce729fb6f6e70a2fa3cbdd3.avif" alt="起き上がった男性の目の前に迫る桐生さんの靴" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/9d3415d40ef07ff925b86852.avif" alt="起き上がった男性の目の前に迫る桐生さんの靴" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>僕だったらもう目つぶってるな。</p>
 <p><img src="../../assets/generated/10190cf4f21bfbb57eff509c.avif" alt="桐生さんに蹴られて再び倒れる男性" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>見てるこっちまで顔が痛くなりそう……。</p>
@@ -387,8 +400,8 @@ document.addEventListener('DOMContentLoaded', () => {
 <p>でも、この１枚だけ見たら、桐生さんがお金を奪いに来たと思っちゃいそう。</p>
 <p>そういう人じゃないんですよ。ほんとに。</p>
 <h2>ちゃんと靴の形してる</h2>
-<p><img src="../../assets/generated/45af57d1163f6b8c1254661c.avif" alt="濡れた路面に落ちている新聞を革靴で踏む桐生さん" width="1200" height="675" loading="lazy" decoding="async"></p>
-<p><img src="../../assets/generated/16d0bef1d2006ec63174ae7c.avif" alt="神室町の再開発を伝える新聞に黒い靴跡が残っている" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/bebbdc29621ed96bb4f30e0a.avif" alt="濡れた路面に落ちている新聞を革靴で踏む桐生さん" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/e6d7c2b3919f3092b0580e78.avif" alt="神室町の再開発を伝える新聞に黒い靴跡が残っている" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>ここ、たぶん新聞の見出しが大事なんでしょうけど……。</p>
 <p>僕が真っ先に気になったのは、こっちの靴の跡。</p>
 <p>さっき踏んだところにくっきり残ってるの、いいですね。<br>
@@ -396,41 +409,41 @@ document.addEventListener('DOMContentLoaded', () => {
 <p>で、肝心の見出しによると、神室町の再開発が始まるみたいです。街並みが変わる前に、大通りから一本入った裏路地なんかもゆっくり歩いてみたいですね。</p>
 <p>この頃の神室町、どんなお店があるんだろう。ディスコにたどり着くまでに、あっちこっち寄り道しそうだな。</p>
 <h2>一瞬で酔いがさめそう</h2>
-<p><img src="../../assets/generated/fd3cade41900088841b5492c.avif" alt="ふらつきながら女性たちを呼び止める酔っ払い" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/0bc0c949e91aaeb467f3e223.avif" alt="ふらつきながら女性たちを呼び止める酔っ払い" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>こうして見返すと、この人、静止画でもふらふらして見えるんですよね。</p>
 <p>さすがに飲みすぎでしょ。</p>
 <p>そんな彼が、桐生さんの肩をつかんで「ちゃんと謝れ」とひと言。</p>
-<p><img src="../../assets/generated/6481f7a0970ff5d3d06512d8.avif" alt="肩をつかまれ、頬に血がついたまま振り向く桐生さん" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/71d1aedb61028657b60f1e4a.avif" alt="肩をつかまれ、頬に血がついたまま振り向く桐生さん" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>このあとの酔っ払いの反応、好きなんですよ。</p>
-<p><img src="../../assets/generated/f7f0eecdd9ee4583c961bf39.avif" alt="桐生さんの顔を見て目を見開き、言葉に詰まる酔っ払い" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/071aba4cef48dead7567f632.avif" alt="桐生さんの顔を見て目を見開き、言葉に詰まる酔っ払い" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>僕もきっと同じ顔する。怖すぎるもん。</p>
 <h2>お仕事完了！</h2>
 <p><img src="../../assets/generated/ac6af8cb31556494c057830a.avif" alt="車の窓から取り立ての結果を尋ねる金貸し" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>終わりました！　顔に書いてあります（血液）</p>
-<p><img src="../../assets/generated/70c5c7b301b0b346243a6404.avif" alt="金貸しが桐生さんに心付けを申し出る" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/6c3a859f293390b228750f93.avif" alt="金貸しが桐生さんに心付けを申し出る" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>「俺からの気持ちね」ってことは、取り立ての報酬とは別にくれるのかな？</p>
-<p><img src="../../assets/generated/d973566307833b7984f77b79.avif" alt="差し出されたお札を前に遠慮する桐生さん" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/1df33b4f07a1ad1f9284eb43.avif" alt="差し出されたお札を前に遠慮する桐生さん" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>もらっとこうぜ、桐生さん！　一仕事したし、おなかもすいたでしょ！</p>
 <p>せっかくだし、お寿司とかどう？　でも、この頃の神室町でお寿司を食べたら、いくらくらいするのかな？</p>
-<p><img src="../../assets/generated/be773cf3a4dc436f135747e6.avif" alt="自分のところで働かないかと桐生さんを誘う金貸し" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/600a84d0763b16b36d7e1a7a.avif" alt="自分のところで働かないかと桐生さんを誘う金貸し" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>桐生さんの仕事ぶり、よっぽど気に入ったんでしょうね。</p>
-<p><img src="../../assets/generated/6b2399278b1822e24ed4ad3b.avif" alt="３年前なら誘いを受けていたかもしれないと答える桐生さん" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/a20af1be4edd11638ea3e402.avif" alt="３年前なら誘いを受けていたかもしれないと答える桐生さん" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>３年前か。その頃の桐生さんは、どんなことを考えてたんだろう。</p>
 <p><img src="../../assets/generated/ad72f5200eb5f7a8e66b8bdd.avif" alt="「けど、一度極道になったモンは……」と続ける桐生さん" width="1200" height="675" loading="lazy" decoding="async"></p>
-<p><img src="../../assets/generated/4f2eea765db31b8c6cb3a885.avif" alt="時間を巻き戻すことはできないと告げる桐生さん" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/638280e6f4644b5f6c900f02.avif" alt="時間を巻き戻すことはできないと告げる桐生さん" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>この言い方だと、桐生さんの中ではずっと前から答えが決まってたみたいですね。</p>
 <p><img src="../../assets/generated/78722d7d34a1281cb990b69c.avif" alt="桐生さんの返事を聞いて「それが答え……か」とつぶやく金貸し" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>そうです！</p>
 <h2>うーん、別世界だ</h2>
-<p><img src="../../assets/generated/ecb48aa605d159e4dd527f99.avif" alt="青やピンクの照明の下で大勢の人が踊るディスコ" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/1f2170e5d61e723c83a8eefe.avif" alt="青やピンクの照明の下で大勢の人が踊るディスコ" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>僕が一番楽しみにしてたのが、ここ！<br>
 青とかピンクの光が、いかにもディスコって感じ。</p>
 <p>さっきの酔っ払いもそうだけど、静止画なのに動きが伝わってくるぜ。</p>
 <p>これだけ人がいれば、踊りが苦手でもみんなにまぎれてなんとかなりそう。</p>
 <p>踊ってるうちに楽しくなってきたら、終電だからって帰るのも惜しいよね。みんなそのまま始発まで踊ってたりしたのかな？</p>
-<p><img src="../../assets/generated/dd4ec71f7bd5d2243eb3e5dc.avif" alt="口元のたばこの煙が横に流れている" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/b21664f87fdb32e026c26f13.avif" alt="口元のたばこの煙が横に流れている" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>たばこの煙が風に押されて、すーっと横に流れていくのがリアルだな。</p>
-<p><img src="../../assets/generated/31707e39524a99bdaa4ed6c3.avif" alt="ポケベルの画面に表示された６桁の数字「724106」" width="1200" height="675" loading="lazy" decoding="async"></p>
+<p><img src="../../assets/generated/b3c139a4d231dd118e0f1f66.avif" alt="ポケベルの画面に表示された６桁の数字「724106」" width="1200" height="675" loading="lazy" decoding="async"></p>
 <p>ポケベルだ！</p>
 <p>この数字だけじゃ、僕には何のことやらさっぱりです。桐生さんはこれでわかるんだよね。</p>
 <p>「この数字を送ったらこういう意味ね」って、前もって２人で決めてたのかな？　それとも当時は誰に送っても通じたんでしょうか。</p>
@@ -445,7 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
 </aside>
   </details>
-  <button class="spoiler-reset" type="button" hidden>このシリーズのネタバレ注意を次回から表示する</button>
+  <button class="spoiler-reset" type="button" hidden>このシリーズの注意を次回から表示する</button>
 </div>
     </article>
 <nav class="series-navigation" aria-label="龍が如く0の前後の話">
@@ -460,7 +473,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <a class="post-link panel" rel="next" href="../../posts/yakuza0-02/">
   <span class="post-link-meta">
-    <img class="icon" src="../../assets/icons/back.png" width="16" height="16" alt="">
+    <img class="icon" src="../../assets/generated/28243a5589abaafe91233665.avif" width="16" height="16" alt="">
     次の記事
   </span>
   <span class="post-link-title">僕もカラオケに混ぜて!!!</span>
@@ -470,6 +483,16 @@ document.addEventListener('DOMContentLoaded', () => {
 <section class="related-posts" aria-labelledby="related-title">
   <h2 class="heading" id="related-title">関連記事</h2>
   <div class="related-list">
+<a class="card related-card panel" href="../../posts/yakuza0-03/">
+  <div class="cover">
+    <img src="../../assets/generated/f57fbb8df6bb2a77529aaccf.avif" width="768" height="432" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="related-summary">
+    <h3>座ってるだけでこんなに怖いの？</h3>
+    <time class="post-date" datetime="2026-12-31T16:23:59+09:00">2026.12.31</time>
+    <p><span class="visually-hidden">共通タグ </span>#龍が如く0 #プレイ日記</p>
+  </div>
+</a>
 <a class="card related-card panel" href="../../posts/yakuza0-02/">
   <div class="cover">
     <img src="../../assets/generated/b1a46ac97d385f55a418c643.avif" width="768" height="432" alt="" loading="lazy" decoding="async">
@@ -482,7 +505,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </a>
   </div>
 </section>
-    <a class="back" href="../../"><img class="icon" src="../../assets/icons/back.png" width="16" height="16" alt="">記事一覧へ</a>
+    <a class="back" href="../../"><img class="icon" src="../../assets/generated/28243a5589abaafe91233665.avif" width="16" height="16" alt="">記事一覧へ</a>
   </div>
 </div>
 <button type="button" class="back-to-top" aria-label="ページのトップへ戻る" title="ページのトップへ戻る" hidden>トップ</button>
@@ -498,8 +521,8 @@ document.addEventListener('DOMContentLoaded', () => {
     </span>
   </div>
   <a class="brand" href="../../" aria-label="LogPlay 記事一覧へ">
-    <img src="../../assets/brand/gamepad.png" width="156" height="108" alt="">
-    <img class="wordmark" src="../../assets/brand/logplay.png" width="450" height="150" alt="LogPlay">
+    <img class="gamepad" src="../../assets/generated/b4eb141fdab00720f3532a0b.avif" width="32" height="32" alt="">
+    <img class="wordmark" src="../../assets/generated/5c99dc255ba4910cdb30478b.avif" width="450" height="150" alt="LogPlay">
   </a>
 </footer>
 </body>
