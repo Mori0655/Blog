@@ -402,15 +402,6 @@ main > .wrap { padding-top: clamp(22px, 2.1vw, 40px) }
   font-weight: 850;
   color: var(--ink);
 }
-.hitokuchi figcaption::after {
-  content: "";
-  display: inline-block;
-  width: .9em;
-  height: .8em;
-  margin-left: .5em;
-  background: #ff264c;
-  clip-path: polygon(0 12%,12% 12%,12% 0,38% 0,38% 12%,62% 12%,62% 0,88% 0,88% 12%,100% 12%,100% 50%,88% 50%,88% 62%,75% 62%,75% 75%,62% 75%,62% 88%,55% 88%,55% 100%,45% 100%,45% 88%,38% 88%,38% 75%,25% 75%,25% 62%,12% 62%,12% 50%,0 50%);
-}
 
 main > .wrap:has(.entries) {
   width: var(--desktop-width);
@@ -654,8 +645,8 @@ document.addEventListener('DOMContentLoaded', () => {
     </button>
     <div id="menu-links">
       <a href="./#content" aria-current="location">記事一覧</a>
-      <details><summary>シリーズ</summary><div><a href="./series/~44ce5cbb2f0de5f87c3a/">The Sims 4</a>
-<a href="./series/%E9%BE%8D%E3%81%8C%E5%A6%82%E3%81%8F0/">龍が如く0</a></div></details>
+      <details><summary>シリーズ</summary><div><a href="./series/yakuza0-dc/">龍が如く0</a>
+<a href="./series/thesims4/">The Sims 4</a></div></details>
       <a href="./about/">私について</a>
       <a class="mobile-link" href="./terms/">利用規約</a>
       <a class="mobile-link" href="./privacy/">プライバシーポリシー</a>
@@ -679,12 +670,12 @@ document.addEventListener('DOMContentLoaded', () => {
     width="2172" height="724"
     fetchpriority="high" alt="">
   <figure class="hitokuchi">
-  <h1 class="visually-hidden">ひとくち記事　/　龍が如く0</h1>
+  <h1 class="visually-hidden">ひとくち記事　/　The Sims 4</h1>
   <div class="hitokuchi-photo">
-    <img src="assets/generated/1f2170e5d61e723c83a8eefe.avif" width="1200" height="675" alt="青やピンクの照明の下で大勢の人が踊るディスコ" fetchpriority="high">
-    <small class="hitokuchi-credit"><span class="visually-hidden">龍が如く0 誓いの場所 Director’s Cut </span>©SEGA</small>
+    <img src="assets/generated/92b1eadf06eab7a4d84bd91a.avif" width="1200" height="675" alt="新居の窓際で、葉がびっしり茂った盆栽を前に剪定ばさみを構えるシム" fetchpriority="high">
+    <small class="hitokuchi-credit"><span class="visually-hidden">The Sims 4 </span>©Electronic Arts Inc.</small>
   </div>
-  <figcaption>僕が一番楽しみにしてたのが、ここ！</figcaption>
+  <figcaption>引っ越して最初にやったのが、盆栽いじり。</figcaption>
 </figure>
   
 </div>
@@ -693,30 +684,42 @@ document.addEventListener('DOMContentLoaded', () => {
 <nav class="series-filter" id="series-filter" aria-label="シリーズで絞り込み">
 <a class="series-option" href="./" aria-current="true">
   <span class="series-filter-name">すべて</span>
+  <span class="series-filter-count">5<span class="visually-hidden">件</span></span>
+</a>
+<a class="series-option" href="series/yakuza0-dc/posts/" aria-current="false">
+  <span class="series-filter-name">龍が如く0</span>
   <span class="series-filter-count">4<span class="visually-hidden">件</span></span>
 </a>
-<a class="series-option" href="series/%E9%BE%8D%E3%81%8C%E5%A6%82%E3%81%8F0/posts/" aria-current="false">
-  <span class="series-filter-name">龍が如く0</span>
-  <span class="series-filter-count">3<span class="visually-hidden">件</span></span>
-</a>
-<a class="series-option" href="series/~44ce5cbb2f0de5f87c3a/posts/" aria-current="false">
+<a class="series-option" href="series/thesims4/posts/" aria-current="false">
   <span class="series-filter-name">The Sims 4</span>
   <span class="series-filter-count">1<span class="visually-hidden">件</span></span>
 </a>
 </nav>
-  <div class="entries" id="content" tabindex="-1" role="region" aria-label="すべての記事、全4件"><a class="card panel" href="posts/thesims4-01/" aria-describedby="summary-1">
+  <div class="entries" id="content" tabindex="-1" role="region" aria-label="すべての記事、全5件"><a class="card panel" href="posts/yakuza0-04/" aria-describedby="summary-1">
+  <div class="cover">
+    <img src="assets/generated/3ed81e22c82246a2df1117ce.avif" width="768" height="432"
+      alt="" loading="eager" fetchpriority="high" decoding="async">
+  </div>
+  <div class="summary">
+<p class="series-label">龍が如く0 <span>第4話</span></p>
+    <h3>話を聞きに行くはずが、話をつけることに</h3>
+    <time class="post-date" datetime="2027-01-01T23:22:30+09:00">2027.01.01</time>
+    <span id="summary-1" hidden>金貸しに話を聞きに行く途中で、バッカスと再会。「ずいぶんコワい顔して」って、そりゃ怖い顔にもなりますよ。人生最大の危機ですもん。</span>
+  </div>
+</a>
+<a class="card panel" href="posts/thesims4-01/" aria-describedby="summary-2">
   <div class="cover">
     <img src="assets/generated/c317917e1362fcf724bdbe5d.avif" width="768" height="432"
-      alt="" loading="eager" fetchpriority="high" decoding="async">
+      alt="" loading="lazy" fetchpriority="auto" decoding="async">
   </div>
   <div class="summary">
 <p class="series-label">The Sims 4 <span>第1話</span></p>
     <h3>雪で遊びたくて始めたのに、盆栽いじってる</h3>
     <time class="post-date" datetime="2027-01-01T16:24:24+09:00">2027.01.01</time>
-    <span id="summary-1" hidden>雪で遊びたくなったので『The Sims 4』を始めました。性格診断にキャラづくりを任せたら、めっちゃモデル体型のシムが誕生！　ほぼ全財産をはたいて買った家の窓際に、何やらものすごく茂ってるものが……。</span>
+    <span id="summary-2" hidden>雪で遊びたくなったので『The Sims 4』を始めました。性格診断にキャラづくりを任せたら、めっちゃモデル体型のシムが誕生！　ほぼ全財産をはたいて買った家の窓際に、何やらものすごく茂ってるものが……。</span>
   </div>
 </a>
-<a class="card panel" href="posts/yakuza0-03/" aria-describedby="summary-2">
+<a class="card panel" href="posts/yakuza0-03/" aria-describedby="summary-3">
   <div class="cover">
     <img src="assets/generated/f57fbb8df6bb2a77529aaccf.avif" width="768" height="432"
       alt="" loading="lazy" fetchpriority="auto" decoding="async">
@@ -725,10 +728,10 @@ document.addEventListener('DOMContentLoaded', () => {
 <p class="series-label">龍が如く0 <span>第3話</span></p>
     <h3>座ってるだけでこんなに怖いの？</h3>
     <time class="post-date" datetime="2026-12-31T16:23:59+09:00">2026.12.31</time>
-    <span id="summary-2" hidden>前回は「何してる？」のお誘いだったポケベル。今度は堂島組からの呼び出しです。こういうときって、どんな数字が送られてくるんだろう。</span>
+    <span id="summary-3" hidden>前回は「何してる？」のお誘いだったポケベル。今度は堂島組からの呼び出しです。こういうときって、どんな数字が送られてくるんだろう。</span>
   </div>
 </a>
-<a class="card panel" href="posts/yakuza0-02/" aria-describedby="summary-3">
+<a class="card panel" href="posts/yakuza0-02/" aria-describedby="summary-4">
   <div class="cover">
     <img src="assets/generated/b1a46ac97d385f55a418c643.avif" width="768" height="432"
       alt="" loading="lazy" fetchpriority="auto" decoding="async">
@@ -737,10 +740,10 @@ document.addEventListener('DOMContentLoaded', () => {
 <p class="series-label">龍が如く0 <span>第2話</span></p>
     <h3>僕もカラオケに混ぜて!!!</h3>
     <time class="post-date" datetime="2026-12-30T22:18:02+09:00">2026.12.30</time>
-    <span id="summary-3" hidden>ポケベルの「724106」、桐生さんのおかげで意味がわかりました。で、どうして錦からだってわかったの？　2人で飲みに行くのもいいけど、カラオケは僕も混ぜて！　ずっと同じ曲歌うけど！</span>
+    <span id="summary-4" hidden>ポケベルの「724106」、桐生さんのおかげで意味がわかりました。で、どうして錦からだってわかったの？　2人で飲みに行くのもいいけど、カラオケは僕も混ぜて！　ずっと同じ曲歌うけど！</span>
   </div>
 </a>
-<a class="card panel" href="posts/yakuza0-01/" aria-describedby="summary-4">
+<a class="card panel" href="posts/yakuza0-01/" aria-describedby="summary-5">
   <div class="cover">
     <img src="assets/generated/f996f68d384450a37b8cf8db.avif" width="768" height="432"
       alt="" loading="lazy" fetchpriority="auto" decoding="async">
@@ -749,7 +752,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <p class="series-label">龍が如く0 <span>第1話</span></p>
     <h3>『龍が如く０』始めます！</h3>
     <time class="post-date" datetime="2026-12-29T22:13:46+09:00">2026.12.29</time>
-    <span id="summary-4" hidden>バブルの神室町で僕が一番楽しみにしてるのはディスコ！　桐生さんの借金の取り立てから始まって、まだ一歩も動かしてないのに、もう寄り道したいところが増えてきました。</span>
+    <span id="summary-5" hidden>バブルの神室町で僕が一番楽しみにしてるのはディスコ！　桐生さんの借金の取り立てから始まって、まだ一歩も動かしてないのに、もう寄り道したいところが増えてきました。</span>
   </div>
 </a></div>
 
