@@ -66,6 +66,17 @@
   overflow-wrap: anywhere;
 }
 .game-credit p { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 0 }
+.ranking-banner {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: fit-content;
+  margin: 24px auto 0;
+  font-size: .9em;
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+.ranking-banner:hover, .ranking-banner:focus-visible { text-decoration: underline }
 
 @media (max-width: 680px), (pointer: coarse) {
   .back { min-height: 44px; margin-block: -10px 12px }
@@ -212,12 +223,15 @@ body { background: radial-gradient(ellipse 70% 540px at 75% 0%, #37171d, transpa
         <h2>閲覧前の注意の表示設定</h2>
         <p>「このシリーズでは次回から表示しない」を選んで本文を開くと、そのシリーズのネタバレや対象年齢などの注意を省略する設定をブラウザーのローカルストレージに保存します。注意の内容が変わると再び表示されます。この設定は外部に送信しません。記事の本文末尾で注意の表示を戻すか、ブラウザーで当サイトのデータを消去すると、保存した設定を削除できます。</p>
 
+        <h2>人気ブログランキング</h2>
+        <p>記事末尾のバナー画像は、人気ブログランキングのサーバーから読み込みます。画像の読み込み時に、閲覧者のIPアドレスなどが同サービスに送信されます。記事のURLは画像の読み込み時に送信しません。</p>
+
         <h2>外部リンク</h2>
         <p>リンク先のサイトでの情報の取り扱いについては、各サイトのプライバシーポリシーをご確認ください。</p>
 
         <h2>ポリシーの変更</h2>
         <p>当ブログの機能や情報の取り扱いが変わったときは、このページで変更内容をお知らせします。</p>
-        <p>最終更新日　<time datetime="2026-12-30">2026年12月30日</time></p>
+        <p>最終更新日　<time datetime="2027-01-02">2027年1月2日</time></p>
       </div>
     </article>
   </div>
