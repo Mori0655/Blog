@@ -7,13 +7,18 @@
     <description>ゲームのプレイ日記をスクリーンショットと一緒に紹介します。</description>
     <language>ja</language>
     <item>
+      <title>雪で遊びたくて始めたのに、盆栽いじってる</title>
+      <link>https://mori0655.github.io/Blog/posts/thesims4-01/</link>
+      <guid isPermaLink="true">https://mori0655.github.io/Blog/posts/thesims4-01/</guid>
+      <pubDate>Fri, 01 Jan 2027 07:24:24 GMT</pubDate>
+      <description>雪で遊びたくなったので『The Sims 4』を始めました。性格診断にキャラづくりを任せたら、めっちゃモデル体型のシムが誕生！　ほぼ全財産をはたいて買った家の窓際に、何やらものすごく茂ってるものが……。</description>
+    </item>
+    <item>
       <title>座ってるだけでこんなに怖いの？</title>
       <link>https://mori0655.github.io/Blog/posts/yakuza0-03/</link>
       <guid isPermaLink="true">https://mori0655.github.io/Blog/posts/yakuza0-03/</guid>
       <pubDate>Thu, 31 Dec 2026 07:23:59 GMT</pubDate>
       <description>前回は「何してる？」のお誘いだったポケベル。今度は堂島組からの呼び出しです。こういうときって、どんな数字が送られてくるんだろう。</description>
-      <category>龍が如く0</category>
-      <category>プレイ日記</category>
     </item>
     <item>
       <title>僕もカラオケに混ぜて!!!</title>
@@ -21,8 +26,6 @@
       <guid isPermaLink="true">https://mori0655.github.io/Blog/posts/yakuza0-02/</guid>
       <pubDate>Wed, 30 Dec 2026 13:18:02 GMT</pubDate>
       <description>ポケベルの「724106」、桐生さんのおかげで意味がわかりました。で、どうして錦からだってわかったの？　2人で飲みに行くのもいいけど、カラオケは僕も混ぜて！　ずっと同じ曲歌うけど！</description>
-      <category>龍が如く0</category>
-      <category>プレイ日記</category>
     </item>
     <item>
       <title>『龍が如く０』始めます！</title>
@@ -30,8 +33,6 @@
       <guid isPermaLink="true">https://mori0655.github.io/Blog/posts/yakuza0-01/</guid>
       <pubDate>Tue, 29 Dec 2026 13:13:46 GMT</pubDate>
       <description>バブルの神室町で僕が一番楽しみにしてるのはディスコ！　桐生さんの借金の取り立てから始まって、まだ一歩も動かしてないのに、もう寄り道したいところが増えてきました。</description>
-      <category>龍が如く0</category>
-      <category>プレイ日記</category>
     </item>
   </channel>
 </rss>

@@ -14,26 +14,6 @@
   .prose { font-size: 16px }
   .prose :is(ul, ol) { padding-inline-start: 1.5em }
 }
-.post-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 18px;
-}
-.post-tags a {
-  max-width: 100%;
-  padding: 5px 12px;
-  border-radius: 20px;
-  color: var(--accent);
-  background: var(--pale);
-  font-size: 14px;
-  font-weight: 800;
-}
-.post-tags span { margin-right: 4px }
-.post-tags a:hover, .post-tags a:focus-visible { text-decoration: underline; text-underline-offset: 3px }
-@media (pointer: coarse) {
-  .post-tags a { padding-block: 11px }
-}
 .post-navigation {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -100,13 +80,17 @@
 @media (max-width: 980px) {
   .back-to-top {
     right: calc(12px + env(safe-area-inset-right, 0px));
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px));
     width: 44px;
     height: 44px;
     border-width: 1px;
     box-shadow: none;
     outline-offset: 2px;
   }
+}
+
+@media (min-width: 851px) {
+  .back-to-top { bottom: 76px }
 }
 .back {
   display: flex;

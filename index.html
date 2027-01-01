@@ -24,7 +24,7 @@
   <meta name="google-site-verification" content="d9qQ8kr-REWecZmCHdudbtMt7_3vkLHfbm-thpd4lIo" />
   <link rel="alternate" type="application/rss+xml" title="LogPlay RSS" href="./rss.xml">
   <link rel="icon" type="image/avif" sizes="32x32" href="./assets/generated/b4eb141fdab00720f3532a0b.avif">
-  <link rel="stylesheet" href="./assets/common.4450b8b1a030.css">
+  <link rel="stylesheet" href="./assets/common.f60a2d8bf980.css">
   <style>
 .card { display: block; overflow: hidden; transition: transform .16s ease }
 .card .cover { overflow: hidden; aspect-ratio: 16/9; background: var(--pale) }
@@ -60,13 +60,13 @@
 @media (prefers-reduced-motion: reduce) {
   .card, .card .cover img { transition: none }
 }
-.tag-filter {
+.series-filter {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin: -3px 0 27px;
 }
-.tag-option {
+.series-option {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -80,8 +80,8 @@
   border: 2px solid var(--line);
   border-radius: 99px;
 }
-.tag-name { min-width: 0 }
-.tag-count {
+.series-filter-name { min-width: 0 }
+.series-filter-count {
   flex: none;
   padding: 2px 6px;
   min-width: 22px;
@@ -91,23 +91,23 @@
   color: var(--accent);
   background: var(--pale);
 }
-.tag-option[aria-current="true"] .tag-name {
+.series-option[aria-current="true"] .series-filter-name {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.tag-option:hover, .tag-option:focus-visible { border-color: var(--accent); background: var(--pale) }
-.tag-option[aria-current="true"] {
+.series-option:hover, .series-option:focus-visible { border-color: var(--accent); background: var(--pale) }
+.series-option[aria-current="true"] {
   background: var(--accent);
   color: white;
   border-color: var(--ink);
   box-shadow: 0 2px 0 var(--ink);
 }
 @media (max-width: 680px) {
-  .tag-filter { gap: 8px; margin-bottom: 22px }
-  .tag-option { padding-inline: 10px 8px; gap: 6px; font-size: 13px }
+  .series-filter { gap: 8px; margin-bottom: 22px }
+  .series-option { padding-inline: 10px 8px; gap: 6px; font-size: 13px }
 }
 @media (pointer: coarse) {
-  .tag-option { min-height: 44px }
+  .series-option { min-height: 44px }
 }
 .pagination, .page-numbers {
   display: flex;
@@ -182,6 +182,44 @@
 }
 .hero-title img { width: 100% }
 .hero-title img + span { display: none }
+.hero:has(.hitokuchi) {
+  display: flex;
+  align-items: center;
+  min-height: clamp(275px, 24vw, 470px);
+  height: auto;
+  padding-block: 20px;
+}
+.hitokuchi {
+  position: relative;
+  width: min(40%, 560px);
+  margin: 0 0 0 max(8%, (100% - 1080px) / 2);
+  background: var(--paper);
+  padding: 6px;
+  text-align: center;
+}
+.hitokuchi-photo { position: relative }
+.hitokuchi img {
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: contain;
+}
+.hitokuchi figcaption {
+  margin-top: 8px;
+  font-size: clamp(14px, 1.35vw, 20px);
+  font-weight: 600;
+  text-wrap: balance;
+}
+.hitokuchi-credit {
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  max-width: calc(100% - 14px);
+  text-align: right;
+  color: rgb(255 255 255 / 82%);
+  font: 400 10px/1.3 Arial, sans-serif;
+  text-shadow: 0 1px 2px #000, 0 0 3px #000b;
+}
 .hero-credit {
   position: absolute;
   right: clamp(14px, 2vw, 32px);
@@ -216,6 +254,8 @@
   .hero { height: clamp(150px, 43vw, 246px) }
   .hero-background { object-position: 58% 50% }
   .hero-title { width: 54vw; left: 31%; top: 34% }
+  .hero:has(.hitokuchi) { min-height: 43vw; padding-block: 16px 24px }
+  .hitokuchi { width: 52%; margin-left: 4% }
   .list-title { margin-bottom: 19px; font-size: 22px; gap: 8px }
 }
 
@@ -261,8 +301,6 @@ body {
   --gold: linear-gradient(115deg, #b18c55, #f6e6b2 46%, #c3a066 77%, #edd497);
   background: var(--ground);
 }
-body > header { background: #141415; border-bottom: 1px solid #373432 }
-.brand .wordmark { filter: brightness(0) invert(.95) }
 #analytics { border: 1px solid var(--line); box-shadow: none }
 
 .hero {
@@ -308,87 +346,227 @@ body > header { background: #141415; border-bottom: 1px solid #373432 }
   background-clip: text;
   color: transparent;
 }
+body:has(.hero) {
+  --ground: #0b0a0c;
+  --ink: #faf6ed;
+  --accent: #f3d787;
+}
+.hitokuchi {
+  background: none;
+  padding: 0;
+  text-align: left;
+}
+.hitokuchi img {
+  border: 1px solid;
+  border-image: var(--gold) 1;
+  box-shadow: 0 6px 24px #0008;
+}
 main > .wrap { padding-top: clamp(22px, 2.1vw, 40px) }
-.list-title {
-  justify-content: center;
-  gap: 22px;
-  color: var(--accent);
-  font-size: clamp(22px, 2.1vw, 30px);
-  letter-spacing: .12em;
-}
-.list-title::before, .list-title::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(to left, #ac8c55, #58452e 38%, transparent);
-}
-.list-title::after { transform: scaleX(-1) }
-.tag-filter { justify-content: center; gap: 6px }
-.tag-option {
-  border: 1px solid #383635;
-  border-radius: 1px;
-  padding: 6px 14px;
-  color: #dedad3;
-  background: #191919;
-}
-.tag-count { background: none; padding: 0; min-width: 1ch; font-size: 13px }
-.tag-option[aria-current="true"], .page-numbers [aria-current] {
+.series-option { border-radius: 1px }
+.series-filter-count { background: none; padding: 0; min-width: 1ch }
+.page-numbers [aria-current] {
   background: linear-gradient(110deg, #821134, #a31725);
   color: white;
   border-color: #c3474c;
   box-shadow: none;
 }
-.tag-option[aria-current="true"] .tag-count { color: #ffe8cc }
 .pagination :is(a, .page-step) { border: 1px solid var(--line); border-radius: 1px; box-shadow: none }
-@media (max-width: 680px) {
+
+.hero:has(.hitokuchi) {
+  padding-block: clamp(18px, 1.6vw, 26px);
+  min-height: min(31vw, 476px);
+  background: radial-gradient(ellipse at 48% 34%, #3c0712, #190407 50%, var(--ground) 85%);
+}
+.hero:has(.hitokuchi) .hero-background {
+  width: min(94vw, 1440px);
+  height: auto;
+  margin-block: 0;
+  mask-image: linear-gradient(to top, transparent, black 10%),
+              linear-gradient(to right, transparent 10%, black 52%, black 94%, transparent);
+  mask-composite: intersect;
+}
+.hero:has(.hitokuchi)::before {
+  background: linear-gradient(0deg, var(--ground), transparent 9%),
+              linear-gradient(90deg, #0b0a0cb3, transparent 58%);
+}
+.hitokuchi {
+  width: min(43.5vw, 666px);
+  margin-left: var(--gutter);
+}
+.hitokuchi img { aspect-ratio: 2.05; object-fit: cover }
+.hitokuchi figcaption {
+  letter-spacing: .04em;
+  margin-top: clamp(8px, .8vw, 14px);
+  font-size: clamp(18px, 1.9vw, 29px);
+  line-height: 1.4;
+  font-weight: 850;
+  color: var(--ink);
+}
+.hitokuchi figcaption::after {
+  content: "";
+  display: inline-block;
+  width: .9em;
+  height: .8em;
+  margin-left: .5em;
+  background: #ff264c;
+  clip-path: polygon(0 12%,12% 12%,12% 0,38% 0,38% 12%,62% 12%,62% 0,88% 0,88% 12%,100% 12%,100% 50%,88% 50%,88% 62%,75% 62%,75% 75%,62% 75%,62% 88%,55% 88%,55% 100%,45% 100%,45% 88%,38% 88%,38% 75%,25% 75%,25% 62%,12% 62%,12% 50%,0 50%);
+}
+
+main > .wrap:has(.entries) {
+  width: var(--desktop-width);
+  padding-block: 10px 40px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: clamp(18px, 1.7vw, 26px);
+  align-items: center;
+}
+.list-title {
+  letter-spacing: .12em;
+  justify-content: flex-start;
+  margin: 0;
+  gap: .55em;
+  font-size: clamp(26px, 2.25vw, 35px);
+  color: var(--ink);
+}
+.list-title::before { content: ""; flex: none; width: .16em; height: 1em; background: #ed1c41 }
+
+.series-filter { justify-content: flex-end; gap: 8px 28px; margin: 0 }
+.series-option, .series-option[aria-current="true"] {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: clamp(15px, 1.12vw, 17px);
+  padding-inline: 8px;
+  gap: 12px;
+}
+.series-option[aria-current="true"] { color: var(--ink); box-shadow: inset 0 -2px var(--accent) }
+.series-option[aria-current="true"] .series-filter-name { text-decoration: none }
+.series-option .series-filter-count, .series-option[aria-current="true"] .series-filter-count {
+  color: inherit;
+  font: 400 .95em/1 sans-serif;
+}
+.series-option:hover { color: var(--accent) }
+.entries, .pagination { grid-column: 1 / -1 }
+.entries { gap: clamp(14px, 1.3vw, 20px) }
+.pagination { margin-top: 0 }
+@media (max-width: 850px) {
   .hero { height: clamp(150px, 43vw, 260px) }
-  /* 左の余白だけを切り、右のネオンアーチを全体表示する。 */
-  .hero-background {
-    left: auto;
-    width: 114%;
-    max-width: none;
-  }
   .hero-title { left: 5% }
   .hero-title h1 { font-size: 9vw }
   .hero-credit { bottom: 7px }
-  .tag-option { padding-inline: 9px; gap: 6px }
-  .list-title { gap: 15px }
+  /* 写真の上端から背景のミラーボールをのぞかせる。 */
+  .hero:has(.hitokuchi) {
+    min-height: 0;
+    padding-block: clamp(18px, 5.5vw, 36px) 0;
+    background: radial-gradient(ellipse at 70% 28%, #440912, #1c0408 48%, var(--ground) 78%);
+  }
+  .hero:has(.hitokuchi) .hero-background {
+    left: auto;
+    top: -17vw;
+    right: -18%;
+    width: 168%;
+    max-width: none;
+    mask-image: linear-gradient(0deg, transparent, black 16%);
+  }
+  .hero:has(.hitokuchi) .hero-credit { bottom: auto; top: 5px; font-size: 10px }
+  .hitokuchi {
+    margin-inline: var(--gutter);
+    width: calc(100% - 2 * var(--gutter));
+  }
+  .hitokuchi img { aspect-ratio: 2.05; max-height: none }
+  .hitokuchi figcaption {
+    margin-top: 12px;
+    font-size: clamp(14px, 4.45vw, 23px);
+    letter-spacing: 0;
+    text-shadow: 0 1px 5px #000;
+  }
+  main > .wrap:has(.entries) {
+    width: calc(100% - 2 * var(--gutter));
+    padding-block: 16px 20px;
+    gap: 6px 10px;
+  }
+  .list-title { gap: .45em; font-size: clamp(19px, 5.4vw, 25px); letter-spacing: .06em }
+  .series-filter { gap: 0 12px }
+  .series-option, .series-option[aria-current="true"] {
+    padding: 4px 3px;
+    gap: 6px;
+    font-size: clamp(13px, 3.6vw, 16px);
+  }
+  .entries { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  .pagination { margin-top: 18px }
+}
+@media (max-width: 540px) {
+  .series-filter:has(.series-option:nth-child(3)) {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
 }
 @media (forced-colors: active) {
   .hero-title h1 span { color: CanvasText; background: Canvas }
 }
 .card {
-  background: linear-gradient(110deg, #1f1e1e, #161617);
+  background: linear-gradient(110deg, #1c1b1c, #151415);
+  box-shadow: inset 0 -1px var(--accent);
   border: 0;
-  box-shadow: inset 0 -1px #403a30;
   border-radius: 0;
 }
-.card .cover { position: relative }
-.card .cover::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: var(--gold);
-}
-.card .summary { padding: 16px 42px 19px 18px; position: relative }
-.card .summary::after {
-  content: "";
-  position: absolute;
-  top: 26px;
-  right: 21px;
-  width: 8px;
-  height: 8px;
-  border: solid var(--accent);
-  border-width: 2px 2px 0 0;
-  transform: skew(-8deg) rotate(45deg);
-}
-.card h3 { letter-spacing: .01em; font-size: clamp(17px, 1.44vw, 21px) }
-.card .post-date { color: var(--accent); font-weight: 500 }
+.card h3 { letter-spacing: .01em }
 .card:is(:hover, :focus-visible) { background: #2b2621; box-shadow: inset 0 -2px var(--accent) }
 .card:is(:hover, :focus-visible) h3 { color: #f9e1ab }
-@media (max-width: 600px) {
-  .card h3 { font-size: 18px }
+@media (min-width: 851px) {
+  .card .cover { aspect-ratio: 2.12 }
+  .card .summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 7px;
+    padding: clamp(12px, 1vw, 16px) clamp(14px, 1.55vw, 24px) clamp(16px, 1.3vw, 21px);
+  }
+  .card .series-label {
+    margin: 0;
+    gap: 4px 14px;
+    font-size: clamp(13px, 1vw, 15px);
+  }
+  .card .series-label span { padding-left: 14px }
+  .card .post-date {
+    grid-area: 1 / 2;
+    color: #d6d2cf;
+    font: 400 clamp(13px, 1vw, 15px)/1.4 Arial, sans-serif;
+  }
+  .card h3 {
+    grid-area: 2 / 1 / auto / -1;
+    font-size: clamp(17px, 1.62vw, 25px);
+    line-height: 1.4;
+    margin-bottom: 0;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 850px) {
+  .card {
+    display: grid;
+    grid-template-columns: min(48%, 265px) minmax(0, 1fr);
+    gap: clamp(12px, 3.4vw, 24px);
+    align-items: center;
+    background: none;
+    padding-block: clamp(12px, 4.1vw, 20px);
+    box-shadow: inset 0 -1px #b69c5e;
+  }
+  .card .cover { aspect-ratio: 16/9 }
+  .card .summary { padding: 0 }
+  .card .series-label {
+    gap: 3px 10px;
+    margin-bottom: 3px;
+    line-height: 1.35;
+    font-size: clamp(12px, 3.2vw, 15px);
+  }
+  .card h3 {
+    font-size: clamp(15px, 4.3vw, 22px);
+    line-height: 1.35;
+    margin-bottom: 5px;
+    text-wrap: pretty;
+    word-break: auto-phrase;
+  }
+  .card .post-date { color: #c9c5c3; font: 400 clamp(12px, 3.2vw, 15px)/1.35 Arial, sans-serif }
 }
 </style>
   <script>
@@ -420,11 +598,11 @@ document.addEventListener('error', event => {
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
-  const filter = document.querySelector('.tag-filter');
+  const filter = document.querySelector('.series-filter');
   if (!filter) return;
-  const key = 'play-log:tag-position';
+  const key = 'play-log:series-position';
 
-  // タグを切り替えた直後の1回だけ、同じタブのフィルター位置を復元する。
+  // シリーズを切り替えた直後の1回だけ、同じタブのフィルター位置を復元する。
   try {
     const saved = sessionStorage.getItem(key);
     sessionStorage.removeItem(key);
@@ -461,6 +639,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 </script>
+  <script defer src="./assets/site-navigation.c2852f2e9369.js"></script>
 </head>
 <body data-skin="bubble">
 <a class="skip-link" href="#content">記事一覧へスキップ</a>
@@ -469,6 +648,19 @@ document.addEventListener('DOMContentLoaded', () => {
     <img class="gamepad" src="./assets/generated/b4eb141fdab00720f3532a0b.avif" width="32" height="32" alt="">
     <img class="wordmark" src="./assets/generated/5c99dc255ba4910cdb30478b.avif" width="450" height="150" alt="LogPlay">
   </a>
+  <nav class="site-nav" aria-label="メイン">
+    <button class="menu-toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="menu-links" hidden>
+      <span aria-hidden="true"></span>
+    </button>
+    <div id="menu-links">
+      <a href="./#content" aria-current="location">記事一覧</a>
+      <details><summary>シリーズ</summary><div><a href="./series/~44ce5cbb2f0de5f87c3a/">The Sims 4</a>
+<a href="./series/%E9%BE%8D%E3%81%8C%E5%A6%82%E3%81%8F0/">龍が如く0</a></div></details>
+      <a href="./about/">私について</a>
+      <a class="mobile-link" href="./terms/">利用規約</a>
+      <a class="mobile-link" href="./privacy/">プライバシーポリシー</a>
+    </div>
+  </nav>
 </header>
 <aside id="analytics" class="wrap panel" aria-label="アクセス解析の設定" hidden>
   <div>
@@ -486,40 +678,57 @@ document.addEventListener('DOMContentLoaded', () => {
   <img class="hero-background" src="assets/generated/1ffa2dd296493da2ee86ae49.avif"
     width="2172" height="724"
     fetchpriority="high" alt="">
-  <div class="hero-title">
-    <h1><span>ゲーム日記</span></h1>
+  <figure class="hitokuchi">
+  <h1 class="visually-hidden">ひとくち記事　/　龍が如く0</h1>
+  <div class="hitokuchi-photo">
+    <img src="assets/generated/1f2170e5d61e723c83a8eefe.avif" width="1200" height="675" alt="青やピンクの照明の下で大勢の人が踊るディスコ" fetchpriority="high">
+    <small class="hitokuchi-credit"><span class="visually-hidden">龍が如く0 誓いの場所 Director’s Cut </span>©SEGA</small>
   </div>
+  <figcaption>僕が一番楽しみにしてたのが、ここ！</figcaption>
+</figure>
   
 </div>
-<section class="wrap">
+<div class="wrap">
   <h2 class="list-title heading">記事一覧</h2>
-<nav class="tag-filter" id="tag-filter" aria-label="タグで絞り込み">
-<a class="tag-option" href="./" aria-current="true">
-  <span class="tag-name">すべて</span>
-  <span class="tag-count">3<span class="visually-hidden">件</span></span>
+<nav class="series-filter" id="series-filter" aria-label="シリーズで絞り込み">
+<a class="series-option" href="./" aria-current="true">
+  <span class="series-filter-name">すべて</span>
+  <span class="series-filter-count">4<span class="visually-hidden">件</span></span>
 </a>
-<a class="tag-option" href="tags/%E3%83%97%E3%83%AC%E3%82%A4%E6%97%A5%E8%A8%98/" aria-current="false">
-  <span class="tag-name">プレイ日記</span>
-  <span class="tag-count">3<span class="visually-hidden">件</span></span>
+<a class="series-option" href="series/%E9%BE%8D%E3%81%8C%E5%A6%82%E3%81%8F0/posts/" aria-current="false">
+  <span class="series-filter-name">龍が如く0</span>
+  <span class="series-filter-count">3<span class="visually-hidden">件</span></span>
 </a>
-<a class="tag-option" href="tags/%E9%BE%8D%E3%81%8C%E5%A6%82%E3%81%8F0/" aria-current="false">
-  <span class="tag-name">龍が如く0</span>
-  <span class="tag-count">3<span class="visually-hidden">件</span></span>
+<a class="series-option" href="series/~44ce5cbb2f0de5f87c3a/posts/" aria-current="false">
+  <span class="series-filter-name">The Sims 4</span>
+  <span class="series-filter-count">1<span class="visually-hidden">件</span></span>
 </a>
 </nav>
-  <div class="entries" id="content" tabindex="-1" role="region" aria-label="すべての記事、全3件"><a class="card panel" href="posts/yakuza0-03/" aria-describedby="summary-1">
+  <div class="entries" id="content" tabindex="-1" role="region" aria-label="すべての記事、全4件"><a class="card panel" href="posts/thesims4-01/" aria-describedby="summary-1">
+  <div class="cover">
+    <img src="assets/generated/c317917e1362fcf724bdbe5d.avif" width="768" height="432"
+      alt="" loading="eager" fetchpriority="high" decoding="async">
+  </div>
+  <div class="summary">
+<p class="series-label">The Sims 4 <span>第1話</span></p>
+    <h3>雪で遊びたくて始めたのに、盆栽いじってる</h3>
+    <time class="post-date" datetime="2027-01-01T16:24:24+09:00">2027.01.01</time>
+    <span id="summary-1" hidden>雪で遊びたくなったので『The Sims 4』を始めました。性格診断にキャラづくりを任せたら、めっちゃモデル体型のシムが誕生！　ほぼ全財産をはたいて買った家の窓際に、何やらものすごく茂ってるものが……。</span>
+  </div>
+</a>
+<a class="card panel" href="posts/yakuza0-03/" aria-describedby="summary-2">
   <div class="cover">
     <img src="assets/generated/f57fbb8df6bb2a77529aaccf.avif" width="768" height="432"
-      alt="" loading="eager" fetchpriority="high" decoding="async">
+      alt="" loading="lazy" fetchpriority="auto" decoding="async">
   </div>
   <div class="summary">
 <p class="series-label">龍が如く0 <span>第3話</span></p>
     <h3>座ってるだけでこんなに怖いの？</h3>
     <time class="post-date" datetime="2026-12-31T16:23:59+09:00">2026.12.31</time>
-    <span id="summary-1" hidden>前回は「何してる？」のお誘いだったポケベル。今度は堂島組からの呼び出しです。こういうときって、どんな数字が送られてくるんだろう。</span>
+    <span id="summary-2" hidden>前回は「何してる？」のお誘いだったポケベル。今度は堂島組からの呼び出しです。こういうときって、どんな数字が送られてくるんだろう。</span>
   </div>
 </a>
-<a class="card panel" href="posts/yakuza0-02/" aria-describedby="summary-2">
+<a class="card panel" href="posts/yakuza0-02/" aria-describedby="summary-3">
   <div class="cover">
     <img src="assets/generated/b1a46ac97d385f55a418c643.avif" width="768" height="432"
       alt="" loading="lazy" fetchpriority="auto" decoding="async">
@@ -528,10 +737,10 @@ document.addEventListener('DOMContentLoaded', () => {
 <p class="series-label">龍が如く0 <span>第2話</span></p>
     <h3>僕もカラオケに混ぜて!!!</h3>
     <time class="post-date" datetime="2026-12-30T22:18:02+09:00">2026.12.30</time>
-    <span id="summary-2" hidden>ポケベルの「724106」、桐生さんのおかげで意味がわかりました。で、どうして錦からだってわかったの？　2人で飲みに行くのもいいけど、カラオケは僕も混ぜて！　ずっと同じ曲歌うけど！</span>
+    <span id="summary-3" hidden>ポケベルの「724106」、桐生さんのおかげで意味がわかりました。で、どうして錦からだってわかったの？　2人で飲みに行くのもいいけど、カラオケは僕も混ぜて！　ずっと同じ曲歌うけど！</span>
   </div>
 </a>
-<a class="card panel" href="posts/yakuza0-01/" aria-describedby="summary-3">
+<a class="card panel" href="posts/yakuza0-01/" aria-describedby="summary-4">
   <div class="cover">
     <img src="assets/generated/f996f68d384450a37b8cf8db.avif" width="768" height="432"
       alt="" loading="lazy" fetchpriority="auto" decoding="async">
@@ -540,19 +749,20 @@ document.addEventListener('DOMContentLoaded', () => {
 <p class="series-label">龍が如く0 <span>第1話</span></p>
     <h3>『龍が如く０』始めます！</h3>
     <time class="post-date" datetime="2026-12-29T22:13:46+09:00">2026.12.29</time>
-    <span id="summary-3" hidden>バブルの神室町で僕が一番楽しみにしてるのはディスコ！　桐生さんの借金の取り立てから始まって、まだ一歩も動かしてないのに、もう寄り道したいところが増えてきました。</span>
+    <span id="summary-4" hidden>バブルの神室町で僕が一番楽しみにしてるのはディスコ！　桐生さんの借金の取り立てから始まって、まだ一歩も動かしてないのに、もう寄り道したいところが増えてきました。</span>
   </div>
 </a></div>
 
-</section>
+</div>
 </main>
 <footer>
+  <small class="site-credit">© LogPlay</small>
   <div class="footer-links">
     <a href="./about/">私について</a>
     <a href="./rss.xml" aria-label="RSSフィード">RSS</a>
-    <a href="./terms/">利用規約</a>
+    <a class="policy-link" href="./terms/">利用規約</a>
     <span class="footer-support">
-      <a href="./privacy/">プライバシーポリシー</a>
+      <a class="policy-link" href="./privacy/">プライバシーポリシー</a>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLScqBnoRpo250hCc_fgLxB75XjC7ePYxnxM7jAUmeZBbZ8vmQQ/viewform?usp=header" target="_blank" rel="noopener noreferrer" aria-label="お問い合わせ（Google フォームを新しいタブで開く）">お問い合わせ</a>
     </span>
   </div>
